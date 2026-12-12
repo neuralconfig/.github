@@ -2,6 +2,8 @@
 
 I'm a network engineer with 20+ years of enterprise infrastructure experience (CISSP, CCNP, CWDP/CWSP) who builds AI-powered tools that solve real network operations problems. Most of my projects started the same way — I was doing something manually, realized it followed a pattern, and built a tool to handle it.
 
+Independent projects. Not affiliated with or endorsed by RUCKUS Networks.
+
 ## Featured Projects
 
 ### [device-profiler](https://github.com/neuralconfig/device-profiler)
@@ -54,12 +56,12 @@ native SwiftUI iOS app for field technicians, and an AI chat interface
 doesn't stall because a dashboard is unreachable. MAC-based device tracking
 prevents duplicate provisioning when DHCP leases change.
 
-### [r1-api](https://github.com/neuralconfig/r1-api)
+### [r1-sdk](https://github.com/neuralconfig/r1-sdk)
 
 **Problem:** RUCKUS One is a cloud network management platform with a REST API
 but no official Python SDK, making automation painful.
 
-**Solution:** A Python SDK covering ~85% of the core API, organized into
+**Solution:** A Python SDK (161 operations across 18 modules), organized into
 modular namespaces (venues, APs, switches, WLANs, clients, DPSKs). Handles
 OAuth2 token lifecycle, provides typed responses, and ships with CLI utilities
 for common operations: bulk AP reboots, support log collection, L3 ACL import
@@ -68,38 +70,15 @@ from CSV, and inventory reporting.
 **Demonstrates:** Library design — clean public API, separation of HTTP
 transport from domain logic, consistent patterns across namespaces.
 
-### [jira-analyzer](https://github.com/neuralconfig/jira-analyzer)
-
-**Problem:** Product teams receive hundreds of feature requests but lack
-systematic methods to evaluate relevance across market segments, identify
-duplicates, or correlate requests with revenue data. Manual triage doesn't
-scale and introduces inconsistency.
-
-**Solution:** An AI-powered analysis pipeline using local LLMs (Ollama) with
-a tiered model cascade — starting at 1.7b parameters and escalating to 20b
-based on confidence scores. Rates every FR across configurable market verticals
-in a single LLM call for cross-vertical consistency, then runs pairwise
-priority ranking per vertical using binary search to minimize comparisons.
-Three-stage duplicate detection: rapidfuzz token matching → sentence-transformer
-semantic similarity → LLM classification (duplicate / related / distinct).
-Integrates Jira for FR extraction, Salesforce for revenue correlation, and
-publishes analysis dashboards to Confluence.
-
-**Notable:** Market verticals are configuration-driven (add or remove segments
-by editing JSON, no code changes). Checkpoint-based resume means a crashed
-run picks up where it left off instead of re-processing. All rating criteria,
-escalation thresholds, and product contexts are defined in config files and
-modular prompt templates.
-
 ## Technology Stack
 
 *Only technologies used in the repositories above.*
 
 **Languages:** Python, JavaScript/Node.js, Swift
 
-**AI/LLM:** Claude API (Anthropic), OpenRouter, HuggingFace smolagents, sentence-transformers, LlamaIndex, ChromaDB, Ollama
+**AI/LLM:** Claude API (Anthropic), OpenRouter, HuggingFace smolagents, LlamaIndex, ChromaDB
 
-**Data:** Pandas, NumPy, SQLite, rapidfuzz, openpyxl
+**Data:** Pandas, NumPy, SQLite
 
 **Web:** FastAPI, Flask, React
 
